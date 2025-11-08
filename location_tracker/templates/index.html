@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker - Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📍 Location Tracker</h1>
+            <p class="phone-number">Tracking: {{ phone_number }}</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Stats Section -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Total Locations</div>
+                        <div class="stat-value" id="total-locations">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Last Update</div>
+                        <div class="stat-value" id="last-update">Never</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔋</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Battery</div>
+                        <div class="stat-value" id="battery-level">N/A</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Speed</div>
+                        <div class="stat-value" id="speed-value">0 km/h</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-container">
+                <div class="map-header">
+                    <h2>Live Location Map</h2>
+                    <div class="map-controls">
+                        <button id="refresh-btn" class="btn btn-primary">🔄 Refresh</button>
+                        <button id="clear-btn" class="btn btn-danger">🗑️ Clear History</button>
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div class="map-info">
+                    <div id="current-location">
+                        <strong>Current Location:</strong>
+                        <span id="current-address">No location data available</span>
+                    </div>
+                    <div id="current-coords">
+                        <strong>Coordinates:</strong>
+                        <span id="coords-display">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location History -->
+            <div class="history-container">
+                <div class="history-header">
+                    <h2>Location History</h2>
+                    <span id="history-count" class="badge">0 records</span>
+                </div>
+                <div id="location-history" class="history-list">
+                    <div class="empty-state">
+                        <p>No location history available</p>
+                        <p class="hint">Start tracking by opening the tracker page on your mobile device</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracker Link -->
+        <div class="tracker-link-section">
+            <h3>📱 Start Tracking</h3>
+            <p>Open this link on the device you want to track:</p>
+            <div class="link-box">
+                <input type="text" id="tracker-url" readonly value="">
+                <button id="copy-btn" class="btn btn-secondary">📋 Copy</button>
+            </div>
+            <a href="/track" class="btn btn-primary btn-large" target="_blank">Open Tracker Page</a>
+        </div>
+
+        <footer>
+            <p>Auto-refresh enabled • Updates every 10 seconds</p>
+            <p class="status" id="connection-status">● Connected</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

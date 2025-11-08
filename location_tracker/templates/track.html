@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker - Mobile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="tracker-page">
+    <div class="tracker-container">
+        <header class="tracker-header">
+            <h1>📍 Location Tracker</h1>
+            <p class="phone-number">{{ phone_number }}</p>
+        </header>
+
+        <div class="tracker-content">
+            <!-- Status Card -->
+            <div class="status-card" id="status-card">
+                <div class="status-icon" id="status-icon">⏸️</div>
+                <h2 id="status-text">Tracking Paused</h2>
+                <p id="status-message">Tap the button below to start tracking</p>
+            </div>
+
+            <!-- Control Button -->
+            <button id="track-btn" class="track-button">
+                <span class="btn-icon">▶️</span>
+                <span class="btn-text">Start Tracking</span>
+            </button>
+
+            <!-- Location Info -->
+            <div class="location-info">
+                <div class="info-row">
+                    <span class="info-label">📍 Latitude:</span>
+                    <span class="info-value" id="lat-value">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">📍 Longitude:</span>
+                    <span class="info-value" id="lng-value">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🎯 Accuracy:</span>
+                    <span class="info-value" id="accuracy-value">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">⚡ Speed:</span>
+                    <span class="info-value" id="speed-value">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🔋 Battery:</span>
+                    <span class="info-value" id="battery-value">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🕐 Last Update:</span>
+                    <span class="info-value" id="time-value">-</span>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="activity-log">
+                <h3>Activity Log</h3>
+                <div id="log-container" class="log-list">
+                    <div class="log-entry">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-message">Waiting to start tracking...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings-panel">
+                <h3>⚙️ Settings</h3>
+                <div class="setting-item">
+                    <label for="update-interval">Update Interval:</label>
+                    <select id="update-interval">
+                        <option value="10">10 seconds</option>
+                        <option value="30" selected>30 seconds</option>
+                        <option value="60">1 minute</option>
+                        <option value="300">5 minutes</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="high-accuracy" checked>
+                        High Accuracy Mode
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="keep-screen-on">
+                        Keep Screen On
+                    </label>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="tracker-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="updates-sent">0</div>
+                    <div class="stat-label">Updates Sent</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="tracking-duration">00:00:00</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="distance-traveled">0 km</div>
+                    <div class="stat-label">Distance</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="tracker-footer">
+            <p>🔒 Your location is being tracked securely</p>
+            <p class="hint">Keep this page open for continuous tracking</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+</body>
+</html>
